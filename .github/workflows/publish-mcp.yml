@@ -28,10 +28,20 @@ jobs:
       - name: Login via GitHub OIDC
         run: mcp-publisher login github-oidc
 
-      - name: Publish Multichain Token Security Audit MCP
-        working-directory: servers/multichain-token-security-audit
-        run: mcp-publisher publish
-
-      - name: Publish Hyperliquid Funding & Base Stock Spread MCP
-        working-directory: servers/hyperliquid-funding-and-stock-spread
-        run: mcp-publisher publish
+      # Publishes every server.json whose Actor is public and whose version is not in the registry yet.
+      - name: Publish new MCP servers
+        run: |
+          set -euo pipefail
+          for file in servers/*/server.json; do
+            dir=$(dirname "$file")
+            actor=$(basename "$dir")
+            name=$(jq -r .name "$file")
+            version=$(jq -r .version "$file")
+            if [ "$(curl -fsS "https://api.apify.com/v2/acts/cipherhouse~$actor" | jq -r .data.isPublic || echo false)" != "true" ]; then
+              echo "skip $name: Actor is not public yet"; continue
+            fi
+            if curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=$name&limit=100" | jq -e --arg n "$name" --arg v "$version" '[.servers[]? | select(.server.name == $n and .server.version == $v)] | length > 0' >/dev/null; then
+              echo "skip $name $version: already published"; continue
+            fi
+            (cd "$dir" && mcp-publisher publish)
+          done

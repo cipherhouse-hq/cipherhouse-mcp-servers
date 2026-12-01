@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cipherhouse-hq/sec-form-c-crowdfunding",
+  "title": "CipherHouse SEC Form C Crowdfunding Offerings",
+  "description": "Reg CF equity crowdfunding offerings from SEC EDGAR Form C filings. Via Apify MCP.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/cipherhouse/sec-form-c-crowdfunding",
+  "repository": {
+    "url": "https://github.com/cipherhouse-hq/cipherhouse-mcp-servers",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=cipherhouse/sec-form-c-crowdfunding"
+    }
+  ]
+}
