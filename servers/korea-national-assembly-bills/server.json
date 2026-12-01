@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cipherhouse-hq/korea-national-assembly-bills",
+  "title": "Korea National Assembly Bills (English)",
+  "description": "South Korea bills in English: AI, crypto, chip and tax legislation with stage and result.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/cipherhouse/korea-national-assembly-bills",
+  "repository": {
+    "url": "https://github.com/cipherhouse-hq/cipherhouse-mcp-servers",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=cipherhouse/korea-national-assembly-bills"
+    }
+  ]
+}

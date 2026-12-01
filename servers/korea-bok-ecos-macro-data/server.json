@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cipherhouse-hq/korea-bok-ecos-macro-data",
+  "title": "Bank of Korea ECOS Macro Data (English)",
+  "description": "Bank of Korea ECOS macro series in English: base rate, GDP, M2, balance of payments, prices.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/cipherhouse/korea-bok-ecos-macro-data",
+  "repository": {
+    "url": "https://github.com/cipherhouse-hq/cipherhouse-mcp-servers",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=cipherhouse/korea-bok-ecos-macro-data"
+    }
+  ]
+}

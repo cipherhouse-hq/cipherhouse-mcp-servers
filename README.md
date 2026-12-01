@@ -60,6 +60,26 @@ https://mcp.apify.com/?actors=cipherhouse/multichain-token-security-audit,cipher
 - *"Audit Base token `0x...` for honeypot risk, sell taxes, and safe max trade size under 50 bps slippage."*
 - *"Screen Hyperliquid perps with |Funding APR| >= 30% and 24h volume >= $1M, plus flag any Base B20 tokenized stock trading >50 bps off Chainlink NAV."*
 
+---
+
+## Korea Data MCP Servers
+
+### Korea National Assembly Bills (English)
+- **Official Registry ID:** `io.github.cipherhouse-hq/korea-national-assembly-bills`
+- **Remote MCP Endpoint (Streamable HTTP):** `https://mcp.apify.com/?tools=cipherhouse/korea-national-assembly-bills`
+- **Apify Store:** https://apify.com/cipherhouse/korea-national-assembly-bills
+- **Data:** Korean National Assembly member-sponsored bills with English topic tags, committee, stage and result. $0.003 per bill.
+- **Claude Code:** `claude mcp add --transport http korea-national-assembly-bills "https://mcp.apify.com/?tools=cipherhouse/korea-national-assembly-bills"`
+- **Example prompt:** *"What AI or crypto bills were proposed in Korea in the last 7 days?"*
+
+### Bank of Korea ECOS Macro Data (English)
+- **Official Registry ID:** `io.github.cipherhouse-hq/korea-bok-ecos-macro-data`
+- **Remote MCP Endpoint (Streamable HTTP):** `https://mcp.apify.com/?tools=cipherhouse/korea-bok-ecos-macro-data`
+- **Apify Store:** https://apify.com/cipherhouse/korea-bok-ecos-macro-data
+- **Data:** Bank of Korea base rate, GDP, M2, balance of payments, reserves, price and sentiment series in English. $0.003 per observation.
+- **Claude Code:** `claude mcp add --transport http korea-bok-ecos-macro-data "https://mcp.apify.com/?tools=cipherhouse/korea-bok-ecos-macro-data"`
+- **Example prompt:** *"Show Korea's base rate and M2 for the last 6 periods."*
+
 ## Security & License
 - 100% read-only market analytics and pre-trade risk telemetry — never custodies funds or executes trades.
 - Licensed under the [MIT License](./LICENSE).
